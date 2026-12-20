@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c101b">
+  <title>NightTask</title>
+  <link rel="icon" href="./moon.svg">
+  <link rel="stylesheet" href="./night.css">
+  <script src="./night.js" defer></script>
+</head>
+<body>
+  <aside id="sidebar" aria-label="Navegação">
+    <div class="brand"><img src="./moon.svg" alt="">NightTask
+      <button class="icon mobile" id="close-menu" aria-label="Fechar menu" data-icon="close"></button>
+    </div>
+    <label class="search">
+      <span data-icon="search"></span>
+      <input type="search" id="search" autocomplete="off" placeholder="Buscar tarefas" aria-label="Buscar em todas as tarefas">
+      <kbd>/</kbd>
+    </label>
+    <nav id="views" aria-label="Listas de tarefas"></nav>
+    <div class="project-heading">
+      <h2>Projetos</h2>
+      <button id="new-project" class="icon" aria-label="Novo projeto" title="Novo projeto" data-icon="plus"></button>
+    </div>
+    <div id="projects"></div>
+    <button id="clear-sample" class="link"><span data-icon="trash"></span>Remover exemplos</button>
+  </aside>
+  <button id="scrim" hidden tabindex="-1" aria-label="Fechar navegação"></button>
+  <main>
+    <div class="mobile top">
+      <button class="icon" id="open-menu" data-icon="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"></button>
+      <div class="brand"><img src="./moon.svg" alt="">NightTask</div>
+      <button class="icon" id="open-search" aria-label="Buscar tarefas" data-icon="search"></button>
+    </div>
+    <p role="alert" id="warning" hidden></p>
+    <header class="landscape">
+      <h1 id="view-title">Hoje</h1>
+      <time id="today"></time>
+      <div id="progress-label" aria-live="polite"></div>
+      <progress id="progress" aria-labelledby="progress-label"></progress>
+    </header>
+    <section aria-labelledby="heading">
+      <div class="toolbar">
+        <h2 id="heading">Minhas tarefas</h2>
+        <button class="primary" id="new-task" aria-keyshortcuts="n"><span data-icon="plus"></span>Nova tarefa</button>
+      </div>
+      <div class="controls">
+        <div id="tabs">
+          <button id="pending">Pendentes <span></span></button>
+          <button id="done">Concluídas <span></span></button>
+        </div>
+        <div id="options">
+          <label class="picker"><span data-icon="sort"></span><span id="sort-label">Ordenar</span><span class="arrow" data-icon="down"></span>
+            <select id="sort" aria-label="Ordenar tarefas">
+              <option value="default">Ordem padrão</option>
+              <option value="due">Prazo</option>
+              <option value="priority">Prioridade</option>
+              <option value="name">Título de A a Z</option>
+            </select>
+          </label>
+          <label class="picker"><span data-icon="filter"></span><span id="filter-label">Filtros</span><span class="arrow" data-icon="down"></span>
+            <select id="filter" aria-label="Filtrar por prioridade">
+              <option value="">Todas as prioridades</option>
+              <option value="1">Alta</option>
+              <option value="2">Média</option>
+              <option value="3">Baixa</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <ul id="tasks"></ul>
+      <div id="empty" hidden></div>
+      <button class="link" id="add-task"><span data-icon="plus"></span>Adicionar uma tarefa…</button>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="task-form">
+      <div class="toolbar">
+        <h2 id="editor-title"></h2>
+        <button type="button" class="icon" aria-label="Fechar" data-close data-icon="close"></button>
+      </div>
+      <label>Título
+        <input required maxlength="160" name="title" autofocus placeholder="O que você precisa fazer?">
+      </label>
+      <label>Descrição
+        <textarea name="note" rows="3" maxlength="3500" placeholder="Opcional"></textarea>
+      </label>
+      <div class="fields">
+        <label>Prazo
+          <input type="date" name="due" min="0001-01-01" max="9999-12-31">
+        </label>
+        <label>Prioridade
+          <select name="priority">
+            <option value="1">Alta</option>
+            <option value="2">Média</option>
+            <option value="3">Baixa</option>
+          </select>
+        </label>
+      </div>
+      <label>Projeto<select name="project"></select></label>
+      <footer>
+        <button class="icon danger" type="button" id="delete-task" title="Excluir tarefa" aria-label="Excluir tarefa" data-icon="trash"></button>
+        <button type="button" class="secondary" data-close>Cancelar</button>
+        <button class="primary">Salvar tarefa</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="project-editor" aria-labelledby="project-title">
+    <form id="project-form">
+      <div class="toolbar">
+        <h2 id="project-title"></h2>
+        <button type="button" class="icon" aria-label="Fechar" data-close data-icon="close"></button>
+      </div>
+      <label>Nome do projeto<input name="projectName" required maxlength="36" autofocus></label>
+      <fieldset>
+        <legend>Cor</legend>
+        <div id="colors"></div>
+      </fieldset>
+      <footer>
+        <button class="icon danger" type="button" id="delete-project" title="Excluir projeto" aria-label="Excluir projeto" data-icon="trash"></button>
+        <button type="button" class="secondary" data-close>Cancelar</button>
+        <button class="primary">Salvar projeto</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-detail"></p>
+      <footer>
+        <button autofocus class="secondary" value="no">Cancelar</button>
+        <button class="danger" value="yes">Confirmar</button>
+      </footer>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
