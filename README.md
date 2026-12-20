@@ -1,14 +1,17 @@
 # NightTask
 
+**[Abrir o NightTask no navegador](https://pedroramosmonteiro-ui.github.io/NightTask/)**
+
 Organize o dia por projeto, prazo e prioridade. O NightTask funciona offline no navegador e guarda as tarefas no próprio dispositivo.
 
 ![NightTask com o progresso do dia, projetos e lista de tarefas](./preview.png)
 
 ## Como começar
 
-1. Baixe o repositório em **Code → Download ZIP** e extraia a pasta.
-2. Abra `index.html` em um navegador moderno. Mantenha os demais arquivos na mesma pasta.
-3. Use **Nova tarefa** para registrar uma atividade. Se quiser começar com a lista vazia, selecione **Remover exemplos** no fim do menu.
+1. Acesse [a versão online](https://pedroramosmonteiro-ui.github.io/NightTask/). Não é preciso criar conta.
+2. Use **Nova tarefa** para registrar uma atividade. Se quiser começar com a lista vazia, selecione **Remover exemplos** no fim do menu.
+
+Para usar sem internet, baixe o repositório em **Code → Download ZIP**, extraia a pasta e abra `index.html`. A cópia local e o site mantêm listas separadas.
 
 O app começa com 14 tarefas de demonstração. Ao remover os exemplos, ele preserva as tarefas que você criou ou editou e os projetos que elas usam.
 
